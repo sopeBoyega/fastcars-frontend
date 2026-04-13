@@ -1,0 +1,2 @@
+"""Car detail page."""
+
