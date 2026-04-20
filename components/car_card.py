@@ -1,25 +1,41 @@
-"""Reusable car card render function."""
-
 from __future__ import annotations
+
+import html
 
 import streamlit as st
 
 
 def render_car_card(car: dict, key_prefix: str = "car") -> None:
-    """Render a compact vehicle card with a detail-page action."""
-    st.markdown('<div class="car-card">', unsafe_allow_html=True)
-    st.image(car["image_url"], use_container_width=True)
-    st.caption(car["category"])
-    st.subheader(f' {car["name"]}')
+    """Render a polished vehicle card with a detail-page action."""
+    description = html.escape(car["description"])
+    title = html.escape(f' {car["name"]}')
+    category = html.escape(car["category"])
+    specs = [
+        f'{car["seats"]} seats',
+        car["transmission"],
+        car["fuel_type"],
+    ]
+    specs_html = "".join(f'<span class="fc-chip">{html.escape(item)}</span>' for item in specs)
 
-    st.write(car["description"])
-    specs = f'{car["seats"]} seats • {car["transmission"]} • {car["fuel_type"]}'
-    st.caption(specs)
-    footer_left, footer_right = st.columns([1, 1])
-    with footer_left:
-        st.markdown(f'<span class="daily-rate">${car["daily_rate"]:.0f}/day</span>', unsafe_allow_html=True)
-    with footer_right:
-        if st.button("View details", key=f'{key_prefix}-{car["id"]}', use_container_width=True):
-            st.session_state["selected_car_id"] = car["id"]
-            st.switch_page("pages/2_Car_Detail.py")
-    st.markdown("</div>", unsafe_allow_html=True)
+    st.markdown('<section class="fc-card">', unsafe_allow_html=True)
+    st.image(car["image_url"], use_container_width=True)
+    st.markdown(f'<span class="fc-card-category">{category}</span>', unsafe_allow_html=True)
+    st.markdown(f'<h3 class="fc-card-title">{title}</h3>', unsafe_allow_html=True)
+    st.markdown(f'<p class="fc-card-text">{description}</p>', unsafe_allow_html=True)
+    st.markdown(f'<div class="fc-card-specs">{specs_html}</div>', unsafe_allow_html=True)
+    st.markdown(
+        f"""
+        <div class="fc-card-footer">
+            <div>
+                <div class="fc-price-label">Daily rate</div>
+                <div class="fc-price-value">${car["daily_rate"]:.0f}</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    if st.button("View details", key=f'{key_prefix}-{car["id"]}', use_container_width=True):
+        st.session_state["selected_car_id"] = car["id"]
+        st.query_params["car_id"] = car["id"]
+        st.switch_page("pages/2_Car_Detail.py")
+    st.markdown("</section>", unsafe_allow_html=True)

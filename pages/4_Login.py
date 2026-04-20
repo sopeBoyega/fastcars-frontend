@@ -13,9 +13,7 @@ render_sidebar()
 section_intro(
     eyebrow="Login",
     title="Welcome back to FastCars.",
-    description=(
-        "Sign in to continue with your bookings, profile, and saved account details."
-    ),
+    description="Sign in to manage your bookings, profile, and saved account details.",
 )
 
 with st.form("login_form", clear_on_submit=False):
@@ -24,14 +22,18 @@ with st.form("login_form", clear_on_submit=False):
     submitted = st.form_submit_button("Log in", use_container_width=True)
 
 if submitted:
-    try:
-        auth_payload, used_demo = login_user(email.strip(), password)
-    except ApiError as exc:
-        st.error(str(exc))
+    if not email.strip() or not password:
+        st.error("Please enter both your email and password.")
     else:
-        persist_login(auth_payload)
-        if used_demo:
-            st.success("You are now signed in.")
+        try:
+            auth_payload, used_sample = login_user(email.strip(), password)
+            persist_login(auth_payload)
+        except ApiError as exc:
+            st.error(str(exc))
         else:
-            st.success("Login successful.")
-        st.page_link("pages/1_Browse_Cars.py", label="Go to car listings", icon="🚘")
+            if used_sample:
+                st.success("You are now signed in.")
+            else:
+                st.success("Login successful.")
+            st.page_link("pages/1_Browse_Cars.py", label="Go to car listings", icon="🚘")
+            st.page_link("pages/10_Forgot_Password.py", label="Forgot your password?", icon="🔑")
