@@ -35,6 +35,7 @@ def render_car_card(car: dict, key_prefix: str = "car") -> None:
         unsafe_allow_html=True,
     )
     if st.button("View details", key=f'{key_prefix}-{car["id"]}', use_container_width=True):
+        # I save the selected car in session state and the URL so the detail page can restore context either way.
         st.session_state["selected_car_id"] = car["id"]
         st.query_params["car_id"] = car["id"]
         st.switch_page("pages/2_Car_Detail.py")

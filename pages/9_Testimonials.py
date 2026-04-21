@@ -23,6 +23,7 @@ if using_mock and message:
 
 st.markdown("### Customer reviews")
 if testimonials:
+    # I keep each testimonial in its own compact panel so the public feed stays readable.
     for testimonial in testimonials:
         st.markdown(
             f"""
@@ -53,6 +54,7 @@ if is_authenticated():
         if not testimonial_message.strip():
             st.error("Please enter a testimonial message.")
         else:
+            # I submit the raw message here and let the backend or fallback flow handle moderation state.
             _, used_demo = submit_testimonial(testimonial_message.strip())
             if used_demo:
                 st.success("Thank you. Your testimonial has been received.")

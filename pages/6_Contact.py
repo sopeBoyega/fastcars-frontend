@@ -33,6 +33,7 @@ with support_right:
     )
 
 with st.form("enquiry_form"):
+    # I prefill the contact form with known account details to make support requests faster for signed-in users.
     name = st.text_input("Name", value=user.get("name", ""))
     email = st.text_input("Email", value=user.get("email", ""))
     phone = st.text_input("Phone", value=user.get("phone", ""))

@@ -37,6 +37,7 @@ if bookings:
     st.caption(f"Lifetime booked value: ${total_spend:.0f}")
 
     table = pd.DataFrame(bookings)
+    # I backfill missing car names from the current inventory so older booking payloads still read clearly.
     if "car_name" not in table.columns:
         table["car_name"] = ""
     if "car_id" not in table.columns:

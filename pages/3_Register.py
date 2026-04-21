@@ -33,6 +33,7 @@ if submitted:
     elif password != confirm_password:
         st.error("Passwords do not match.")
     else:
+        # I log the user in immediately after registration so the onboarding flow does not stall.
         auth_payload, used_demo = register_user(
             {"name": name.strip(), "email": email.strip(), "phone": phone.strip(), "password": password}
         )

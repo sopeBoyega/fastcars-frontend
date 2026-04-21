@@ -26,6 +26,7 @@ if not user:
     st.error("Could not load profile details.")
     st.stop()
 
+# I show a quick account snapshot first so the user can confirm they are editing the right profile.
 st.markdown(
     f"""
     <section class="fc-panel">
@@ -58,6 +59,7 @@ with details_col:
             st.error("Please enter a valid phone number.")
         else:
             try:
+                # I keep profile editing limited to fields the backend currently supports to avoid false expectations.
                 updated_user, used_sample = update_profile(name.strip(), phone.strip())
             except ApiError as exc:
                 st.error(str(exc))
@@ -84,6 +86,7 @@ with password_col:
             st.error("New passwords do not match.")
         else:
             try:
+                # I separate password changes from profile edits so each action can fail or succeed independently.
                 success_message, used_sample = change_password(current_password, new_password)
             except ApiError as exc:
                 st.error(str(exc))

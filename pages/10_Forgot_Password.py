@@ -25,10 +25,10 @@ if submitted:
         st.error("Please enter your email address.")
     else:
         try:
+            # I keep the reset request lightweight here and move the actual password change to the next page.
             message, _ = forgot_password(email.strip())
         except ApiError as exc:
             st.error(str(exc))
         else:
             st.success(message)
             st.page_link("pages/11_Reset_Password.py", label="Already have a reset token?", icon="🔐")
-

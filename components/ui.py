@@ -453,6 +453,7 @@ def initialize_page(title: str, icon: str, layout: str = "centered") -> None:
     """Set base Streamlit config and app session defaults."""
     st.set_page_config(page_title=title, page_icon=icon, layout=layout)
     if "filters" not in st.session_state:
+        # I store the browsing filters in session state so users do not lose their shortlist between pages.
         st.session_state["filters"] = {"brand_id": "All", "category": "All", "status_filter": "active"}
     if "token" not in st.session_state:
         st.session_state["token"] = None
@@ -463,6 +464,7 @@ def initialize_page(title: str, icon: str, layout: str = "centered") -> None:
     if "selected_booking_car_id" not in st.session_state:
         st.session_state["selected_booking_car_id"] = ""
     if "booking_dates" not in st.session_state:
+        # I keep the booking dates here so the detail and booking pages can hand off smoothly.
         st.session_state["booking_dates"] = {}
     st.markdown(GLOBAL_STYLES, unsafe_allow_html=True)
 
@@ -484,6 +486,7 @@ def render_sidebar() -> None:
         if is_authenticated() and user:
             st.success(f'Signed in as {user.get("name", user.get("email", "User"))}')
             if st.button("Log out", use_container_width=True):
+                # I rerun after logout so every protected page reflects the signed-out state immediately.
                 logout()
                 st.rerun()
         else:
@@ -572,5 +575,6 @@ def render_section_header(label: str, title: str, description: str) -> None:
 def require_auth(message: str = "Please log in to continue.") -> None:
     """Stop page execution if the user is not authenticated."""
     if not is_authenticated():
+        # I stop the page here so protected content never renders before authentication is confirmed.
         st.warning(message)
         st.stop()

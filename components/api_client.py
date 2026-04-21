@@ -170,6 +170,7 @@ def _request(
     params: dict[str, Any] | None = None,
     json: dict[str, Any] | None = None,
 ) -> Any:
+    # I centralize the request flow here so every API call gets the same auth and error handling behavior.
     headers = get_auth_headers() if auth else {}
     with _client() as client:
         response = client.request(method, path, params=params, json=json, headers=headers)
@@ -314,6 +315,7 @@ def fetch_cars(filters: dict[str, Any] | None = None) -> tuple[list[dict[str, An
         payload = _request("GET", "/api/cars/", params=params)
         return [_normalize_car(item) for item in payload], False, None
     except Exception:
+        # I fall back to mock cars here so browsing still works even when the backend is offline.
         cars = [_normalize_car(car) for car in MOCK_CARS]
         return _filter_mock_cars(cars, filters), True, get_demo_notice()
 
@@ -358,6 +360,7 @@ def login_user(email: str, password: str) -> tuple[dict[str, Any], bool]:
 
 
 def persist_login(auth_payload: dict[str, Any]) -> None:
+    # I save the token first, then refresh the user profile so protected pages can use session state immediately.
     token = auth_payload.get("access_token") or auth_payload.get("token")
     st.session_state["token"] = token
     user, _, _ = fetch_me()
@@ -437,6 +440,7 @@ def create_booking(car_id: str, start_date: date, end_date: date) -> tuple[dict[
         booking = _request("POST", "/api/bookings/", auth=True, json=payload)
         return _normalize_booking(booking), False
     except Exception:
+        # I build a realistic sample booking here so the confirmation flow still shows totals and dates.
         selected = next((car for car in MOCK_CARS if car["id"] == car_id), MOCK_CARS[0])
         days, total = estimate_booking_total(start_date, end_date, selected["daily_rate"])
         return _normalize_booking(
@@ -479,6 +483,7 @@ def submit_testimonial(message: str) -> tuple[dict[str, Any], bool]:
         payload = _request("POST", "/api/testimonials/", auth=True, json={"message": message})
         return _normalize_testimonial(payload), False
     except Exception:
+        # I keep the demo submission inactive to mirror the moderation flow used by the live app.
         return _normalize_testimonial(
             {
             "_id": "demo-testimonial",

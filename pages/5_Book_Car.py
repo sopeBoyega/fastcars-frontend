@@ -23,6 +23,7 @@ render_sidebar()
 require_auth("Please log in before booking a car.")
 
 car_id = st.session_state.get("selected_booking_car_id") or st.session_state.get("selected_car_id")
+# I reuse whichever car id was chosen most recently so this page supports both booking entry points.
 car, using_sample, message = fetch_car(car_id) if car_id else (None, False, None)
 
 section_intro(
@@ -69,6 +70,7 @@ with top_right:
     with date_right:
         end_date = st.date_input("Return date", value=default_end, min_value=start_date)
 
+    # I persist the working dates on every render so the user does not lose progress while comparing pages.
     st.session_state["booking_dates"] = {"start_date": start_date, "end_date": end_date}
     total_days, total_price = estimate_booking_total(start_date, end_date, car["daily_rate"])
     render_kpi_strip(
@@ -81,6 +83,7 @@ with top_right:
 
     if st.button("Submit booking request", type="primary", use_container_width=True):
         try:
+            # I submit only after recomputing from the current form values so the confirmation matches the latest dates.
             booking, used_sample = create_booking(car["id"], start_date, end_date)
         except ApiError as exc:
             st.error(str(exc))

@@ -20,6 +20,7 @@ initialize_page(
     icon="🚗",
     layout="wide",
 )
+# I render the shared sidebar right away so the main dashboard feels connected to the rest of the app.
 render_sidebar()
 
 section_intro(
@@ -73,6 +74,7 @@ with overview_right:
         "Get special offers, new arrivals, and seasonal travel updates without leaving the app.",
         eyebrow="Newsletter",
     )
+    # I keep the newsletter signup on the home page so new visitors can take a lightweight action immediately.
     with st.form("newsletter_form", clear_on_submit=True):
         email = st.text_input("Email address", placeholder="you@example.com")
         submitted = st.form_submit_button("Subscribe", use_container_width=True)

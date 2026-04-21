@@ -29,6 +29,7 @@ if submitted:
         st.error("Passwords do not match.")
     else:
         try:
+            # I require the token and matching passwords together so the reset step is explicit and predictable.
             message, _ = reset_password(token.strip(), new_password)
         except ApiError as exc:
             st.error(str(exc))

@@ -20,6 +20,7 @@ initialize_page(title="Browse Cars", icon="🚘", layout="wide")
 render_sidebar()
 
 all_cars, _, _ = fetch_cars()
+# I build the filter options from the live car list so the dropdowns always reflect available inventory.
 brands = ["All"] + sorted({car["brand_id"] for car in all_cars})
 categories = ["All"] + sorted({car["category"] for car in all_cars})
 saved_filters = st.session_state["filters"]
@@ -65,6 +66,7 @@ with insight_col:
     )
 
 filters = {"brand_id": brand_id, "category": category, "status_filter": "active"}
+# I save the latest filter choice so the user can move across pages without resetting the shortlist.
 st.session_state["filters"] = filters
 cars, using_mock, message = fetch_cars(filters)
 
@@ -93,6 +95,7 @@ if not cars:
     )
 else:
     columns = st.columns(3, gap="medium")
+    # I spread cards across fixed columns here to keep the comparison grid easy to scan.
     for index, car in enumerate(cars):
         with columns[index % 3]:
             render_car_card(car, key_prefix=f"browse-{index}")

@@ -26,6 +26,7 @@ if submitted:
         st.error("Please enter both your email and password.")
     else:
         try:
+            # I treat the demo credentials like a valid fallback so the rest of the app can still be explored.
             auth_payload, used_sample = login_user(email.strip(), password)
             persist_login(auth_payload)
         except ApiError as exc:

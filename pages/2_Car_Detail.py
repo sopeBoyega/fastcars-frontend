@@ -26,6 +26,7 @@ car_id = query_params.get("car_id", "") or st.session_state.get("selected_car_id
 if not car_id:
     all_cars, _, _ = fetch_cars()
     if all_cars:
+        # I offer a fallback selector here so the page still works even when someone opens it directly.
         selected = st.selectbox(
             "Choose a car",
             options=all_cars,
@@ -91,6 +92,7 @@ with booking_col:
     default_end = saved_dates.get("end_date", date.today() + timedelta(days=3))
     start_date = st.date_input("Pickup date", value=default_start, min_value=date.today())
     end_date = st.date_input("Return date", value=default_end, min_value=start_date)
+    # I calculate the estimate before the user leaves this page so the booking step feels lower-risk.
     days, total_cost = estimate_booking_total(start_date, end_date, car["daily_rate"])
     render_kpi_strip(
         [
@@ -101,6 +103,7 @@ with booking_col:
 
     if is_authenticated():
         if st.button("Continue to booking", use_container_width=True):
+            # I carry both the selected car and dates forward so the booking page opens prefilled.
             st.session_state["selected_booking_car_id"] = car["id"]
             st.session_state["booking_dates"] = {"start_date": start_date, "end_date": end_date}
             st.switch_page("pages/5_Book_Car.py")
