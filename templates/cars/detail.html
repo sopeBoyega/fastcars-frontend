@@ -1,0 +1,103 @@
+<!-- templates/cars/detail.html -->
+{% extends "base.html" %}
+{% from "partials/macros.html" import metric_card, tag %}
+{% block title %}{{ car.brand_label }} {{ car.name }} | Fast Cars{% endblock %}
+{% block content %}
+<div class="page-stack">
+    <section class="hero">
+        <article class="hero-main">
+            <p class="eyebrow">{{ car.category }}</p>
+            <h1 class="hero-title"> {{ car.name }}</h1>
+            <p class="lede">{{ car.description }}</p>
+            <div class="summary-row">
+                {{ tag(car.fuel_type) }}
+                {{ tag(car.transmission, "soft") }}
+                {{ tag(car.seats ~ " seats") }}
+                {{ tag(car.status|title) }}
+            </div>
+        </article>
+        <aside class="hero-card">
+            {{ metric_card("$" ~ ('%.0f'|format(car.daily_rate)), "Daily rate", "Clear pricing before checkout", "highlight") }}
+            {{ metric_card(car.transmission, "Transmission", "Comfort and control", "soft") }}
+            {{ metric_card(car.seats, "Passenger seats", "Room for your trip", "warm") }}
+        </aside>
+    </section>
+
+    <section class="detail-layout">
+        <article class="panel detail-gallery">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Preview</p>
+                    <h2 class="panel-title">See the vehicle before you commit</h2>
+                </div>
+                {{ tag(car.brand_label, "soft") }}
+            </div>
+            <img class="detail-image" src="{{ car.image_url }}" alt="{{ car.brand_label }} {{ car.name }}">
+            {% if car.images[1:] %}
+            <div class="thumbnail-row">
+                {% for image_url in car.images[1:4] %}
+                <img src="{{ image_url }}" alt="{{ car.name }} preview {{ loop.index }}">
+                {% endfor %}
+            </div>
+            {% endif %}
+            <!-- <div class="split-card split-card-accent">
+                <h2>Why this option works</h2>
+                <ul class="check-list">
+                    <li>Essentials are surfaced first so the decision feels lower-risk.</li>
+                    <li>Pricing, timing, and vehicle specs are visible before booking.</li>
+                    <li>The next step is always clear whether you are signed in or not.</li>
+                </ul>
+            </div> -->
+        </article>
+
+        <aside class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Booking preview</p>
+                    <h2 class="panel-title">Choose dates and review the estimate</h2>
+                </div>
+            </div>
+            <form method="get" class="panel" data-booking-calculator data-daily-rate="{{ car.daily_rate }}">
+                <label>Pickup date
+                    <input data-start-date type="date" name="start_date" value="{{ booking_preview.start_date }}" min="{{ today_iso }}" required>
+                    <span class="field-hint">Select the day you want to pick up the vehicle.</span>
+                </label>
+                <label>Return date
+                    <input data-end-date type="date" name="end_date" value="{{ booking_preview.end_date }}" min="{{ booking_preview.start_date }}" required>
+                    <span class="field-hint">Your estimate updates instantly when dates change.</span>
+                </label>
+                <div class="kpi-strip">
+                    <div class="kpi-card">
+                        <small>Duration</small>
+                        <strong data-booking-days>{{ booking_preview.days }} day(s)</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <small>Estimated total</small>
+                        <strong data-booking-total>${{ '%.0f'|format(booking_preview.total_cost) }}</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <small>Daily rate</small>
+                        <strong>${{ '%.0f'|format(car.daily_rate) }}</strong>
+                    </div>
+                </div>
+                <div class="button-row">
+                    <button type="submit" class="btn btn-secondary">Refresh estimate</button>
+                    {% if is_authenticated %}
+                    <a class="btn btn-primary" data-booking-link href="{{ url_for('bookings.book', car_id=car.id, start_date=booking_preview.start_date, end_date=booking_preview.end_date) }}">Continue to booking</a>
+                    {% else %}
+                    <a class="btn btn-primary" href="{{ url_for('auth.login', next=url_for('bookings.book', car_id=car.id, start_date=booking_preview.start_date, end_date=booking_preview.end_date)) }}">Log in to continue</a>
+                    {% endif %}
+                </div>
+            </form>
+            <div class="booking-summary">
+                <h2>What you can confirm now</h2>
+                <ul class="feature-list">
+                    <li>Estimated total spend before sending the reservation request.</li>
+                    <li>Car specs that matter most for comfort and trip planning.</li>
+                    <li>A clear handoff into the booking step with saved dates.</li>
+                </ul>
+            </div>
+        </aside>
+    </section>
+</div>
+{% endblock %}

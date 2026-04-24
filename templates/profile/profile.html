@@ -1,0 +1,87 @@
+<!-- templates/profile/profile.html -->
+{% extends "base.html" %}
+{% from "partials/macros.html" import metric_card, tag %}
+{% block title %}Profile | Fast Cars{% endblock %}
+{% block content %}
+<div class="page-stack">
+    <section class="hero">
+        <article class="hero-main">
+            <p class="eyebrow">Profile</p>
+            <h1 class="hero-title">Keep your account details current and booking-ready.</h1>
+            <p class="lede">This area keeps identity, contact information, and security actions organized so account maintenance feels predictable and low-friction.</p>
+            <div class="summary-row">
+                {{ tag("Protected route", "soft") }}
+                {{ tag("Profile updates") }}
+                {{ tag("Password security") }}
+            </div>
+        </article>
+        <aside class="hero-card">
+            {{ metric_card(user.name, "Account name", "Used across your booking journey", "highlight") }}
+            {{ metric_card(user.role.title(), "Role", "Current account permissions", "soft") }}
+            {{ metric_card(user.email, "Email", "Primary account contact", "warm") }}
+        </aside>
+    </section>
+
+    <section class="profile-layout">
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Personal details</p>
+                    <h2 class="panel-title">Update the information tied to your account</h2>
+                </div>
+            </div>
+            <form method="post" class="form-grid">
+                <input type="hidden" name="form_type" value="profile">
+                <label class="full-span">Full name
+                    <input type="text" name="name" value="{{ user.name }}" autocomplete="name" required>
+                    <span class="field-hint">This is the main identity shown across booking-related screens.</span>
+                </label>
+                <label>Email address
+                    <input type="email" value="{{ user.email }}" disabled>
+                </label>
+                <label>Phone number
+                    <input type="text" name="phone" value="{{ user.phone }}" autocomplete="tel">
+                </label>
+                <div class="button-row full-span">
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+            </form>
+        </article>
+
+        <aside class="panel">
+            <div class="split-card split-card-accent">
+                <p class="eyebrow">Account snapshot</p>
+                <h2>{{ user.name }}</h2>
+                <p class="body-copy">{{ user.email }}</p>
+                <div class="summary-row">
+                    {{ tag(user.role.title(), "soft") }}
+                    {% if user.phone %}
+                    {{ tag(user.phone) }}
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Security</p>
+                    <h2 class="panel-title">Change password</h2>
+                </div>
+            </div>
+            <form method="post" class="panel">
+                <input type="hidden" name="form_type" value="password">
+                <label>Current password
+                    <input type="password" name="current_password" autocomplete="current-password" required>
+                </label>
+                <label>New password
+                    <input type="password" name="new_password" autocomplete="new-password" required>
+                </label>
+                <label>Confirm new password
+                    <input type="password" name="confirm_password" autocomplete="new-password" required>
+                </label>
+                <button type="submit" class="btn btn-primary">Update password</button>
+            </form>
+            <p class="subtle-note">Avatar upload is not part of the current backend handoff, so this page stays focused on the supported profile routes.</p>
+        </aside>
+    </section>
+</div>
+{% endblock %}

@@ -1,403 +1,416 @@
-# FastCars User Guide
+# Fast Cars User Guide
 
-## Welcome
+This guide explains how to use the Fast Cars customer web app from first visit through booking, account management, and support.
 
-FastCars is a Streamlit-based car booking application that helps users browse available vehicles, review car details, submit booking requests, manage account information, contact support, and share testimonials. This guide is written for first-time users and explains how to move through the app with confidence.
+## What This App Does
 
-## What You Can Do in FastCars
+Fast Cars is a customer-facing car rental frontend. It lets you:
 
-- Explore a curated inventory of cars by brand and category.
-- Open a full vehicle detail page before making a booking decision.
-- Create an account and sign in to unlock protected features.
-- Submit booking requests with pickup and return dates.
-- View booking history and current reservation statuses.
-- Update profile details and change account passwords.
-- Contact the support team with trip or availability questions.
-- Read public testimonials and submit your own feedback.
+- Browse available cars
+- Filter cars by brand and category
+- View car details and estimated rental totals
+- Create an account and verify your email with a one-time code
+- Log in and manage your profile
+- Submit booking requests
+- Review your booking history
+- Read and submit testimonials
+- Contact support before or after booking
 
-## Before You Start
+The app is designed so guests can browse inventory freely, while account-only actions such as booking, profile management, and testimonial submission require login.
 
-You can browse parts of the app without signing in, but booking, profile management, and booking history require an authenticated account.
+## Main Navigation
 
-If the live backend is unavailable, the app may switch to sample data automatically. When that happens, you will still be able to explore the interface, test the flow, and see how the product works.
+You can use the top navigation bar to move between the main areas:
 
-### Demo Access
+- `Cars`: browse available vehicles
+- `Bookings`: view your reservation history after login
+- `Testimonials`: read approved customer feedback
+- `Contact`: send an enquiry to the team
+- `Login` / `Create account`: sign in or register
+- `Profile`: visible after login
+- `Logout`: visible after login
 
-If the backend is offline, the application supports a demo login:
+The site also includes:
 
-- Email: `demo@fastcars.test`
-- Password: `demo1234`
+- A sticky header so navigation stays visible
+- Flash messages at the top of the page for success, info, and error feedback
+- Mobile navigation via the menu button on smaller screens
 
-## Getting Started
+## Starting as a Guest
 
-### 1. Launch the App
+You do not need an account to:
 
-When FastCars opens, you land on the main overview page. This page introduces the app, highlights key actions, and provides direct links to major areas such as browsing cars, managing bookings, and updating your profile.
+- Browse the car inventory
+- Filter available cars
+- Open a car detail page
+- Estimate rental duration and cost
+- Read testimonials
+- Send a contact enquiry
 
-### 2. Use the Sidebar
+You do need an account to:
 
-The left sidebar is the main navigation area. It gives you access to:
+- Continue into the booking request form
+- View your own bookings
+- Update your profile
+- Change your password from the profile page
+- Submit a testimonial
 
-- `Overview`
-- `Browse Cars`
-- `Car Detail`
-- `Book Car`
-- `My Bookings`
-- `Profile`
-- `Testimonials`
-- `Contact`
-- `Register`
-- `Login`
-- `Forgot Password`
+## Creating an Account
 
-If you are logged in, the sidebar also shows your signed-in status and a `Log out` button.
+Open the `Create account` page and complete:
 
-## Onboarding
+- Full name
+- Email address
+- Phone number
+- Password
+- Confirm password
 
-### Create an Account
+### What happens next
 
-To register:
+Registration is a two-step flow:
 
-1. Open the `Register` page from the sidebar.
-2. Enter your full name.
-3. Enter your email address.
-4. Enter your phone number.
-5. Create and confirm your password.
-6. Select `Create account`.
+1. You submit the registration form.
+2. Fast Cars sends a one-time verification code to your email.
+3. You are moved to the OTP verification screen.
+4. You enter the code to finish account creation.
+5. After successful verification, you are signed in automatically.
 
-Important notes:
+### Important notes
 
-- Name, email, and password are required.
-- Your password and confirmation must match.
-- After successful registration, the app signs you in automatically.
+- Registration does not immediately log you in anymore.
+- Your email address is normalized before the verification step.
+- If the email is already in use, the app shows the backend error message.
 
-### Sign In
+## Verifying Your Email with OTP
 
-To log in:
+After registration, the app opens the email verification page.
 
-1. Open the `Login` page.
-2. Enter your email address.
-3. Enter your password.
-4. Select `Log in`.
+On this page you can:
 
-After signing in successfully, you can move straight to the car listings and use protected features.
+- See the email address the code was sent to
+- Enter the one-time password
+- Resend the code
+- Go back to login
+- Start over with a different email address
 
-### Recover Your Password
+### When to use “Resend code”
 
-If you cannot access your account:
+Use `Resend code` if:
 
-1. Open `Forgot Password`.
-2. Enter the email address linked to your account.
-3. Select `Send reset link`.
-4. If you already have a reset token, continue to `Reset Password`.
-5. Enter your reset token and new password.
-6. Confirm the new password and submit.
+- The original code did not arrive
+- The code expired
+- You entered the wrong code too many times and need a fresh one
 
-## Navigation Guide
+### Common OTP-related messages
 
-### Overview Page
+You may see backend-driven messages such as:
 
-The overview page is the app's home screen. It is designed to help you decide where to go next.
+- `Invalid OTP`
+- `OTP has expired. Request a new code.`
+- `Too many invalid attempts. Request a new code.`
+- `No pending registration found for this email`
 
-Main items on this page:
+If that happens:
 
-- Intro section describing the product.
-- KPI cards showing booking flow, search style, and available customer tools.
-- Feature panels explaining browsing, booking, and account management.
-- Newsletter form for updates and offers.
-- Quick links to browsing, bookings, and profile pages.
+- Double-check the email shown on the page
+- Use the newest code in your inbox
+- Click `Resend code` if needed
 
-### Browse Cars
+## Logging In
 
-This is the main discovery page for the vehicle catalog.
+Use the login page to enter:
 
-What you can do:
+- Email address
+- Password
 
-- Filter cars by `Brand`.
-- Filter cars by `Category`.
-- Compare visible cars in a multi-column card layout.
-- Open a car's detail page by selecting `View details`.
+### Unverified email behavior
 
-What appears on each car card:
+If you try to log in before verifying your email and the backend returns:
 
-- Vehicle image
-- Category
-- Car name
-- Short description
-- Core specs such as seats, transmission, and fuel type
-- Daily rental rate
+- `Please verify your email before logging in`
 
-Tips:
+the app will send you to the OTP verification screen instead of treating it like a bad password.
 
-- Start broad with category if you are not sure what you want.
-- Narrow by brand when you already know your preferred manufacturer.
-- Your filters stay saved during the session, so you can move around without losing your shortlist.
+## Forgot Password and Reset Password
 
-### Car Detail
+If you forget your password:
 
-The car detail page gives you a closer look at a selected vehicle.
+1. Open `Forgot your password?`
+2. Enter the email linked to your account
+3. Submit the form
+4. Check your email for the reset link
+5. Open the reset link
+6. Enter and confirm a new password
 
-What you will see:
+### Password reset rules
 
-- A larger car image
-- Vehicle description
-- Daily rate
+- New password must be at least 8 characters
+- Confirmation must match the new password
+- The reset page requires a valid token from the email link
+
+If you open the reset page without a valid token, the app will ask you to request a fresh reset link.
+
+## Browsing Cars
+
+The `Cars` page is the main landing page of the application.
+
+Here you can:
+
+- View currently available inventory
+- See how many cars, brands, and categories are available
+- Filter by brand
+- Filter by category
+- Reset filters
+- Open a full detail page for any car
+
+### Filter tips
+
+- Start with `All brands` and `All categories` if you are unsure
+- Narrow by category first if the trip type matters more than the make
+- Narrow by brand first if you already know what manufacturer you prefer
+
+If no cars match your filters, the app shows an empty state with options to reset filters or contact support.
+
+## Viewing Car Details
+
+Each car detail page shows:
+
+- Car name and category
+- Description
 - Fuel type
-- Availability status
-- Booking preview area with date pickers
+- Transmission
+- Number of seats
+- Daily rental rate
+- Main image and optional preview images
 
-What you can do here:
+The detail page also includes a booking preview form where you can:
 
-- Review the selected car in more detail.
-- Choose pickup and return dates.
-- See an estimated trip duration and total cost before continuing.
-- Move to the booking page if you are logged in.
+- Pick a start date
+- Pick an end date
+- Refresh the estimate
+- See live duration and estimated total
 
-If you are not logged in, the app prompts you to sign in before continuing to booking.
+### Booking preview behavior
 
-### Book Car
+- The app prevents an end date earlier than the start date
+- The estimate updates from the selected dates
+- Your selected dates are kept in session so later steps can reuse them
 
-The booking page is where you confirm the reservation request.
+If you are not logged in, the main action becomes `Log in to continue`.
 
-What happens on this page:
+If you are logged in, the main action becomes `Continue to booking`.
 
-- The selected vehicle is shown again for confirmation.
-- Your pickup and return dates can be adjusted.
-- The app recalculates the number of days and estimated total.
-- You can submit the booking request using `Submit booking request`.
+## Submitting a Booking Request
 
-After submission:
+After login, you can continue from the car detail page into the booking page.
 
-- A confirmation message appears.
-- A booking summary panel may display the booking reference, dates, status, and total.
-- You can open `My Bookings` to track the request.
+The booking page shows:
 
-### My Bookings
+- The selected car
+- Your chosen dates
+- Estimated number of days
+- Daily rate
+- Estimated total
 
-This page is available only to signed-in users.
+### To submit a booking
 
-What you will find:
+1. Review the car and dates
+2. Adjust pickup and return dates if needed
+3. Click `Submit booking request`
 
-- Total number of bookings
-- Count of pending bookings
-- Count of confirmed bookings
-- Lifetime booked value
-- A booking history table
+### After submission
 
-The booking table can include:
+If successful, the page shows a confirmation panel with:
+
+- Booking reference
+- Booking status
+- Confirmed date range
+- Total cost
+
+You can then open `View my bookings`.
+
+## Viewing My Bookings
+
+The `My Bookings` page is available after login.
+
+It summarizes:
+
+- Total bookings
+- Pending bookings
+- Confirmed bookings
+- Lifetime booking value
+
+The bookings table shows:
 
 - Reference
 - Car
-- Start Date
-- End Date
+- Start date
+- End date
 - Days
 - Total
 - Status
 - Created date
 
-If you have not made any bookings yet, the page gives you a quick link back to browsing.
+### Status meanings
 
-### Profile
+The exact status values come from the backend. Common examples include:
 
-This page is available only to signed-in users and is split into two main areas.
+- `Pending`: request submitted but not yet approved
+- `Confirmed`: approved reservation
+- Other statuses may appear if the backend introduces them later
 
-#### Personal Details
+## Managing Your Profile
 
-You can:
-
-- View your name, email, and role
-- Edit your full name
-- Edit your phone number
-- Save your changes
-
-Current limitation:
-
-- Email editing is disabled.
-- Avatar upload is not currently supported.
-
-#### Change Password
+The `Profile` page is a protected page for signed-in users.
 
 You can:
 
-- Enter your current password
-- Enter a new password
-- Confirm the new password
-- Update your password
+- Update your name
+- Update your phone number
+- View your email address
+- Change your password
 
-The app validates that the new passwords match before submission.
+### Profile notes
 
-### Testimonials
+- Email is displayed but not editable from this page
+- Password updates are handled in a separate form on the same page
+- Profile changes update your stored session user details
 
-This page serves two purposes:
+### Password change tips
 
-- It displays public customer reviews.
-- It allows logged-in users to submit their own testimonial.
+- Complete all password fields
+- Make sure the new password and confirmation match
+- If the backend rejects the password change, the page will show the backend message
 
-How submissions work:
+## Reading and Submitting Testimonials
 
-- Signed-in users can enter a testimonial message and submit it.
-- New testimonials are treated as moderated content and may appear only after review or activation.
+The `Testimonials` page shows approved customer feedback.
 
-### Contact
+Guests can:
 
-Use the `Contact` page when you have pre-booking or support questions.
+- Read published testimonials
 
-Typical reasons to use it:
+Signed-in users can also:
 
-- Ask about vehicle availability
-- Clarify pickup expectations
-- Enquire about long rentals
-- Request help for business or special-use trips
+- Submit a testimonial message for admin review
 
-The form collects:
+### Important note
+
+Testimonial submissions are moderated. That means:
+
+- Your testimonial is not published instantly
+- It only becomes visible after admin review and activation
+
+## Contacting Support
+
+The `Contact` page is open to both guests and logged-in users.
+
+Use it for:
+
+- Availability questions
+- Pickup or logistics questions
+- Business rental requests
+- General trip planning support
+
+The form includes:
 
 - Name
 - Email
 - Phone
 - Message
 
-If you are signed in, the form may already be prefilled with your saved information.
+If you are logged in, some fields may already be pre-filled from your account.
 
-## Core Features Explained
+## Helpful System Behaviors
 
-### Smart Vehicle Browsing
+### Flash messages
 
-The app focuses on quick comparison. Instead of overwhelming you with long descriptions upfront, it shows the essentials first and lets you drill down only when needed.
+The app displays temporary notifications for:
 
-### Session-Based Progress
+- Success
+- Info
+- Errors
 
-FastCars remembers selected items during the current session. For example:
+These messages appear near the top of the page and disappear automatically after a short time.
 
-- Selected browse filters remain available while navigating.
-- A chosen car is carried from the browse page to the detail page.
-- Booking dates can be reused between the detail page and the booking page.
+### Saved progress between pages
 
-This reduces repetition and makes the flow feel continuous.
+The app stores some temporary information in session to reduce repeated input, including:
 
-### Booking Estimation
+- Selected booking dates
+- Pending email verification email address
+- Logged-in user details
 
-Before you commit to a reservation request, the app estimates:
+### Mobile behavior
 
-- Total booking duration in days
-- Approximate booking cost
+On smaller screens:
 
-This estimate updates when the selected dates change.
-
-### Protected Account Areas
-
-Some features are intentionally protected and require login:
-
-- Booking submission
-- Booking history
-- Profile viewing and editing
-
-If you try to access these areas while signed out, the app will prompt you to log in first.
-
-## Advanced Usage
-
-### Compare Cars Efficiently
-
-For a faster decision-making flow:
-
-1. Open `Browse Cars`.
-2. Set category first.
-3. Reduce the list further with brand.
-4. Open one or two strong options in `Car Detail`.
-5. Use the booking estimate to compare likely total spend.
-
-### Use the App During Backend Downtime
-
-If the backend service is not reachable, FastCars may automatically show sample data. In that mode:
-
-- You can still browse cars.
-- You can still test the booking flow.
-- Booking history and testimonials may show sample content.
-- Success messages may still appear even though live server persistence is unavailable.
-
-This mode is especially helpful for demos, UI reviews, and onboarding walkthroughs.
-
-### Resume a Booking Flow
-
-Because the app stores selected car ids and booking dates in session state, you can often:
-
-- View a car
-- Switch pages
-- Return to the booking flow without re-entering everything
-
-This is most useful when comparing options before sending the final reservation request.
-
-### Submit Better Support Requests
-
-For the fastest help on the `Contact` page, include:
-
-- Your intended pickup and return dates
-- The car or category you are interested in
-- Any special trip requirements
-- A phone number where you can be reached quickly
-
-## Best Practices for First-Time Users
-
-- Register before booking so your reservation can be tied to your account cleanly.
-- Review the estimated total on the car detail or booking page before submitting.
-- Check `My Bookings` after submitting a request to monitor status updates.
-- Keep your phone number current in the `Profile` page so support can reach you easily.
-- Use the testimonials page to understand how previous customers experienced the service.
+- Navigation collapses behind a toggle button
+- Large grids stack into single-column layouts
+- Auth and booking pages become more vertical for easier reading
 
 ## Troubleshooting
 
-### I cannot book a car
+### I registered but I am not logged in
 
-Possible reasons:
+That is expected. Registration now requires email verification first. Complete the OTP step to finish account creation and receive the real login token.
 
-- You are not logged in.
-- No car has been selected yet.
-- The app is using fallback data and the live backend is unavailable.
+### I cannot log in and I know my password is correct
 
-What to do:
+If your email is not yet verified, the app will redirect you to the OTP verification page. Check your email for the verification code or use `Resend code`.
 
-- Sign in first.
-- Start again from `Browse Cars` or `Car Detail`.
-- Re-enter your dates and try again.
+### I cannot see my booking
 
-### I opened the booking page and no car is loaded
+Check `My Bookings`. If it is not there:
 
-This usually means you navigated to the booking page directly without selecting a vehicle first.
+- Make sure you submitted the booking while signed in
+- Refresh the page
+- Confirm the backend accepted the request
+- Contact support if the issue continues
 
-Fix:
+### I opened reset password and it says a token is required
 
-1. Go to `Browse Cars`.
-2. Select `View details` on a vehicle.
-3. Continue from the detail page into booking.
+Go back to `Forgot Password` and request a fresh email reset link. Then open the secure link from your email.
 
-### My booking history is empty
+### No cars are showing
 
-Possible explanations:
+Possible causes:
 
-- You have not submitted a booking yet.
-- You are logged into a different account.
-- The backend is unavailable and sample mode is active.
+- The backend returned no active cars
+- Your filters are too narrow
+- The backend service is temporarily unavailable
 
-### I cannot access my profile or bookings
+Try resetting filters first. If the issue remains, contact support.
 
-Those areas require authentication. Sign in from the `Login` page, then try again.
+## Best Practices for Users
 
-### I changed my password but want to verify it
+- Verify your email as soon as you register
+- Review date selections carefully before submitting a booking
+- Keep your phone number updated in your profile
+- Use the contact page when availability or logistics are unclear
+- Check `My Bookings` for the latest booking status instead of relying only on memory or email
 
-Return to the `Login` page after updating your password and sign in with the new credentials.
+## Quick Page Summary
 
-## Quick Start Summary
+| Page | Purpose | Login Required |
+| --- | --- | --- |
+| `/cars` | Browse and filter available cars | No |
+| `/cars/<car_id>` | View car details and estimate a trip | No |
+| `/register` | Start account creation | No |
+| `/register/verify` | Verify email with OTP | No |
+| `/login` | Sign in | No |
+| `/forgot-password` | Request reset email | No |
+| `/reset-password` | Set a new password from reset link | No |
+| `/book/<car_id>` | Submit a booking request | Yes |
+| `/my-bookings` | View booking history and stats | Yes |
+| `/profile` | Manage profile and password | Yes |
+| `/testimonials` | Read or submit testimonials | Read: No, Submit: Yes |
+| `/contact` | Send an enquiry | No |
 
-If you want the fastest path through the app:
+## Need Help?
 
-1. Register or log in.
-2. Open `Browse Cars`.
-3. Filter by brand or category.
-4. Open a car detail page.
-5. Choose dates and review the estimate.
-6. Continue to `Book Car`.
-7. Submit your booking request.
-8. Track the result in `My Bookings`.
+If something is unclear or a booking/account step fails:
 
-## Final Notes
-
-FastCars is designed to keep the booking journey simple, visually clear, and low-friction. Even when some live services are unavailable, the app still supports exploration and walkthroughs through its fallback sample mode. For the best experience, sign in before making bookings and use the sidebar as your primary navigation anchor throughout the app.
+- Use the `Contact` page
+- Include your email address and a short description of the issue
+- Mention any exact error message you saw on screen

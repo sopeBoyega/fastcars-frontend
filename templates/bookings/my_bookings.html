@@ -1,0 +1,79 @@
+<!-- templates/bookings/my_bookings.html -->
+{% extends "base.html" %}
+{% from "partials/macros.html" import empty_state, metric_card, status_badge, tag %}
+{% block title %}My Bookings | Fast Cars{% endblock %}
+{% block content %}
+<div class="page-stack">
+    <section class="hero">
+        <article class="hero-main">
+            <p class="eyebrow">Booking history</p>
+            <h1 class="hero-title">Keep every reservation in one calm dashboard.</h1>
+            <p class="lede">Review upcoming requests, confirmed bookings, and total booking value without digging through separate screens.</p>
+            <div class="summary-row">
+                {{ tag("Status visibility", "soft") }}
+                {{ tag("Reservation tracking") }}
+                {{ tag("Account-linked history") }}
+            </div>
+        </article>
+        <aside class="hero-card">
+            {{ metric_card(stats.total_bookings, "Total bookings", "Every request tied to your account", "highlight") }}
+            {{ metric_card(stats.pending_count, "Pending", "Still awaiting confirmation", "warm") }}
+            {{ metric_card(stats.confirmed_count, "Confirmed", "Approved reservations", "soft") }}
+        </aside>
+    </section>
+
+    {% if bookings %}
+    <section class="table-shell">
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Reservations</p>
+                    <h2 class="panel-title">Your latest booking activity</h2>
+                </div>
+                {{ tag("Lifetime value: $" ~ ('%.0f'|format(stats.total_spend)), "soft") }}
+            </div>
+            <p class="table-caption">The table below keeps the essentials visible first: booking reference, trip dates, total cost, and latest status.</p>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>Car</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Days</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.booking_ref }}</td>
+                        <td>{{ booking.car_name }}</td>
+                        <td>{{ booking.start_date|pretty_date }}</td>
+                        <td>{{ booking.end_date|pretty_date }}</td>
+                        <td>{{ booking.total_days }}</td>
+                        <td>${{ '%.0f'|format(booking.total_cost) }}</td>
+                        <td>{{ status_badge(booking.status) }}</td>
+                        <td>{{ booking.created_at|pretty_date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {% else %}
+        {{ empty_state(
+            "No bookings found yet.",
+            "Browse the inventory and submit your first reservation request when you find the right car.",
+            "Browse available cars",
+            url_for('cars.listing'),
+            "Contact support",
+            url_for('contact.contact')
+        ) }}
+    {% endif %}
+</div>
+{% endblock %}

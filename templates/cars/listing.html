@@ -1,0 +1,99 @@
+<!-- templates/cars/listing.html -->
+{% extends "base.html" %}
+{% from "partials/macros.html" import car_card, empty_state, metric_card, tag %}
+{% block title %}Browse Cars | Fast Cars{% endblock %}
+{% block content %}
+<div class="page-stack">
+    <section class="hero">
+        <article class="hero-main">
+            <p class="eyebrow">Browse inventory</p>
+            <h1 class="hero-title">Choose the right car with less guesswork.</h1>
+            <p class="lede">Compare trip-ready options, narrow the shortlist quickly, and move from browsing to booking with clearer pricing and better context.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#inventory-results">Explore available cars</a>
+                <a class="btn btn-secondary" href="{{ url_for('contact.contact') }}">Ask about availability</a>
+            </div>
+            <div class="summary-row">
+                {{ tag("Transparent daily rates", "soft") }}
+                {{ tag("Flexible categories") }}
+                {{ tag("Faster booking handoff") }}
+            </div>
+        </article>
+
+        <aside class="hero-card">
+            {{ metric_card(cars|length, "Cars available now", "Current inventory returned by the service", "highlight") }}
+            {{ metric_card(brands|length, "Brands to compare", "Curated premium and practical picks", "warm") }}
+            {{ metric_card(categories|length, "Categories", "Filter by trip style, comfort, or budget", "soft") }}
+        </aside>
+    </section>
+
+    <section class="catalog-layout" id="inventory-results">
+        <aside class="panel sticky-card">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Filters</p>
+                    <h2 class="panel-title">Shape the shortlist</h2>
+                </div>
+            </div>
+            <p class="meta-copy">Start broad, then narrow by brand or category once you know the kind of trip you’re planning.</p>
+            <form method="get" action="{{ url_for('cars.listing') }}" class="form-grid">
+                <label class="full-span">Brand
+                    <select name="brand_id" aria-label="Filter by brand">
+                        <option value="All" {% if filters.brand_id == 'All' %}selected{% endif %}>All brands</option>
+                        {% for brand in brands %}
+                        <option value="{{ brand }}" {% if filters.brand_id == brand %}selected{% endif %}>{{ brand.replace('-', ' ').title() }}</option>
+                        {% endfor %}
+                    </select>
+                    <span class="field-hint">Filter by manufacturer preference or familiarity.</span>
+                </label>
+                <label class="full-span">Category
+                    <select name="category" aria-label="Filter by category">
+                        <option value="All" {% if filters.category == 'All' %}selected{% endif %}>All categories</option>
+                        {% for category in categories %}
+                        <option value="{{ category }}" {% if filters.category == category %}selected{% endif %}>{{ category }}</option>
+                        {% endfor %}
+                    </select>
+                    <span class="field-hint">Choose the style that fits the trip and budget.</span>
+                </label>
+                <div class="form-actions full-span">
+                    <button type="submit" class="btn btn-primary">Apply filters</button>
+                    <a class="btn btn-secondary" href="{{ url_for('cars.listing') }}">Reset</a>
+                </div>
+            </form>
+        </aside>
+
+        <div class="results-grid">
+            <section class="panel">
+                <div class="results-toolbar">
+                    <div>
+                        <p class="eyebrow">Results</p>
+                        <h2 class="panel-title">Inventory built for faster comparison</h2>
+                    </div>
+                    <div class="tag-row">
+                        {{ tag(filters.brand_id if filters.brand_id != "All" else "All brands") }}
+                        {{ tag(filters.category if filters.category != "All" else "All categories", "soft") }}
+                    </div>
+                </div>
+                <p class="meta-copy">Each card surfaces the essentials first, so you can compare quickly without opening every detail page.</p>
+            </section>
+
+            {% if cars %}
+            <section class="car-grid">
+                {% for car in cars %}
+                    {{ car_card(car) }}
+                {% endfor %}
+            </section>
+            {% else %}
+                {{ empty_state(
+                    "No cars match the current filters.",
+                    "Adjust the brand or category to widen the result set and bring more vehicles into view.",
+                    "Reset filters",
+                    url_for('cars.listing'),
+                    "Contact support",
+                    url_for('contact.contact')
+                ) }}
+            {% endif %}
+        </div>
+    </section>
+</div>
+{% endblock %}

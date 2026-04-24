@@ -1,0 +1,74 @@
+<!-- templates/auth/verify_otp.html -->
+{% extends "base.html" %}
+{% block title %}Verify Email | Fast Cars{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <article class="panel auth-showcase">
+        <p class="eyebrow">Verify email</p>
+        <h1 class="hero-title">Finish creating your Fast Cars account with a quick code check.</h1>
+        <p class="lede">We sent a one-time verification code to your email so we can confirm the account belongs to you before sign-in completes.</p>
+        <div class="auth-list">
+            <div class="auth-list-item">
+                <strong class="label-title">Secure account setup</strong>
+                <p class="meta-copy">Verification protects bookings, trip history, and profile changes from the start.</p>
+            </div>
+            <div class="auth-list-item">
+                <strong class="label-title">Quick retry path</strong>
+                <p class="meta-copy">If the code expires or goes missing, you can request a fresh one from this screen.</p>
+            </div>
+            <div class="auth-list-item">
+                <strong class="label-title">Same final sign-in</strong>
+                <p class="meta-copy">Once the code is accepted, you land in the app with the normal auth token and account session.</p>
+            </div>
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Verification</p>
+                <h2 class="panel-title">Enter your OTP</h2>
+            </div>
+        </div>
+        <div class="split-card split-card-accent">
+            <p class="eyebrow">Code destination</p>
+            <h2>{{ pending_email }}</h2>
+            <p class="body-copy">
+                Enter the 6-digit code sent to this address.
+                {% if expires_in_minutes %}
+                The code expires in {{ expires_in_minutes }} minutes.
+                {% endif %}
+            </p>
+        </div>
+        <form method="post" class="panel">
+            <input type="hidden" name="email" value="{{ pending_email }}">
+            <label>Verification code
+                <input
+                    type="text"
+                    name="otp"
+                    value="{{ request.form.get('otp', '') }}"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    maxlength="6"
+                    pattern="[0-9]{6}"
+                    placeholder="123456"
+                    required
+                >
+                <span class="field-hint">Use the most recent code from your inbox.</span>
+            </label>
+            <div class="button-row">
+                <button type="submit" name="action" value="verify" class="btn btn-primary">Verify and continue</button>
+                <button type="submit" name="action" value="resend" class="btn btn-secondary" formnovalidate>Resend code</button>
+                <a class="btn btn-ghost" href="{{ url_for('auth.login') }}">Back to login</a>
+            </div>
+        </form>
+        <div class="split-card">
+            <p class="eyebrow">Need a different email?</p>
+            <p class="body-copy">Go back and start over if you registered with the wrong address or want to sign in with another account.</p>
+            <div class="button-row">
+                <a class="btn btn-secondary" href="{{ url_for('auth.register') }}">Start over</a>
+            </div>
+        </div>
+    </article>
+</section>
+{% endblock %}

@@ -1,0 +1,99 @@
+<!-- templates/bookings/book.html -->
+{% extends "base.html" %}
+{% from "partials/macros.html" import metric_card, tag %}
+{% block title %}Book {{ car.name }} | Fast Cars{% endblock %}
+{% block content %}
+<div class="page-stack">
+    <section class="hero">
+        <article class="hero-main">
+            <p class="eyebrow">Bookings</p>
+            <h1 class="hero-title">Confirm the details with confidence.</h1>
+            <p class="lede">This step keeps the selected car, your dates, and the expected total in one place so the reservation request feels clear and trustworthy.</p>
+            <div class="summary-row">
+                {{ tag(car.category, "soft") }}
+                {{ tag(car.seats ~ " seats") }}
+                {{ tag(car.transmission) }}
+                {{ tag(car.fuel_type) }}
+            </div>
+        </article>
+        <aside class="hero-card">
+            {{ metric_card("$" ~ ('%.0f'|format(car.daily_rate)), "Daily rate", "Visible before submit", "highlight") }}
+            {{ metric_card(totals.days, "Estimated days", "Based on the dates below", "soft") }}
+            {{ metric_card("$" ~ ('%.0f'|format(totals.total_price)), "Estimated total", "Updated from your selected dates", "warm") }}
+        </aside>
+    </section>
+
+    <section class="booking-layout">
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Selected car</p>
+                    <h2 class="panel-title">{{ car.name }}</h2>
+                </div>
+                {{ tag(car.status|title) }}
+            </div>
+            <img class="detail-image" src="{{ car.image_url }}" alt="{{ car.brand_label }} {{ car.name }}">
+            <div class="split-card">
+                <h2>Reservation summary</h2>
+                <p class="body-copy">{{ car.category }} vehicle with {{ car.seats }} seats, {{ car.transmission|lower }} transmission, and {{ car.fuel_type|lower }} fuel type.</p>
+                <ul class="check-list">
+                    <li>Your dates stay visible and editable during this step.</li>
+                    <li>The estimate refreshes before the request is submitted.</li>
+                    <li>Once submitted, you can monitor the request in My Bookings.</li>
+                </ul>
+            </div>
+        </article>
+
+        <aside class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Reservation request</p>
+                    <h2 class="panel-title">Review dates and send the request</h2>
+                </div>
+            </div>
+            <form method="post" class="panel" data-booking-calculator data-daily-rate="{{ car.daily_rate }}">
+                <label>Pickup date
+                    <input data-start-date type="date" name="start_date" value="{{ booking_form.start_date }}" min="{{ today_iso }}" required>
+                    <span class="field-hint">Choose when the rental should begin.</span>
+                </label>
+                <label>Return date
+                    <input data-end-date type="date" name="end_date" value="{{ booking_form.end_date }}" min="{{ booking_form.start_date }}" required>
+                    <span class="field-hint">Returns earlier than pickup are prevented automatically.</span>
+                </label>
+                <div class="kpi-strip">
+                    <div class="kpi-card">
+                        <small>Duration</small>
+                        <strong data-booking-days>{{ totals.days }} day(s)</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <small>Daily rate</small>
+                        <strong>${{ '%.0f'|format(car.daily_rate) }}</strong>
+                    </div>
+                    <div class="kpi-card">
+                        <small>Estimated total</small>
+                        <strong data-booking-total>${{ '%.0f'|format(totals.total_price) }}</strong>
+                    </div>
+                </div>
+                <div class="button-row">
+                    <button type="submit" class="btn btn-primary">Submit booking request</button>
+                    <a class="btn btn-secondary" href="{{ url_for('cars.detail', car_id=car.id, start_date=booking_form.start_date, end_date=booking_form.end_date) }}">Back to details</a>
+                </div>
+            </form>
+
+            {% if booking %}
+            <div class="split-card split-card-accent">
+                <p class="eyebrow">{{ booking.booking_ref }}</p>
+                <h2>Booking submitted</h2>
+                <p class="body-copy">Your reservation request is now tied to your account and visible in your booking history.</p>
+                <ul class="check-list">
+                    <li>Status: {{ booking.status.title() }}</li>
+                    <li>Dates: {{ booking.start_date|pretty_date }} to {{ booking.end_date|pretty_date }}</li>
+                    <li>Total: ${{ '%.0f'|format(booking.total_cost) }}</li>
+                </ul>
+                <a class="btn btn-secondary" href="{{ url_for('bookings.my_bookings') }}">View my bookings</a>
+            </div>
+            {% endif %}
+        </aside>
+    </section>
+</div>
+{% endblock %}

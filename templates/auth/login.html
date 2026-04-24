@@ -1,0 +1,54 @@
+<!-- templates/auth/login.html -->
+{% extends "base.html" %}
+{% block title %}Login | Fast Cars{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <article class="panel auth-showcase">
+        <p class="eyebrow">Welcome back</p>
+        <h1 class="hero-title">Return to your bookings, profile, and saved trip flow.</h1>
+        <p class="lede">Signing in keeps your reservation history, account details, and booking progress connected in one place.</p>
+        <div class="auth-list">
+            <div class="auth-list-item">
+                <strong class="label-title">Faster booking handoff</strong>
+                <p class="meta-copy">Selected dates and car context carry into the booking step without extra clicks.</p>
+            </div>
+            <div class="auth-list-item">
+                <strong class="label-title">Clear reservation history</strong>
+                <p class="meta-copy">Track pending and confirmed bookings from a dedicated account view.</p>
+            </div>
+            <div class="auth-list-item">
+                <strong class="label-title">Profile-linked support</strong>
+                <p class="meta-copy">Contact forms prefill useful details when you are already signed in.</p>
+            </div>
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Login</p>
+                <h2 class="panel-title">Sign in</h2>
+            </div>
+        </div>
+        <form method="post" class="panel">
+            <label>Email address
+                <input type="email" name="email" value="{{ request.form.get('email', '') }}" placeholder="you@example.com" autocomplete="email" required>
+                <span class="field-hint">Use the email attached to your Fast Cars account.</span>
+            </label>
+            <label>Password
+                <input type="password" name="password" autocomplete="current-password" required>
+            </label>
+            <p class="field-hint">If your email is still unverified, we will take you to the code confirmation step after login.</p>
+            <div class="button-row">
+                <button type="submit" class="btn btn-primary">Log in</button>
+                <a class="btn btn-secondary" href="{{ url_for('auth.register') }}">Create account</a>
+            </div>
+        </form>
+        <div class="split-card split-card-accent">
+            <p class="eyebrow">Need access?</p>
+            <p class="body-copy">Use your real Fast Cars account credentials to continue. Guests can still browse cars, read testimonials, and contact support before signing in.</p>
+            <a class="btn btn-ghost" href="{{ url_for('auth.forgot_password_view') }}">Forgot your password?</a>
+        </div>
+    </article>
+</section>
+{% endblock %}

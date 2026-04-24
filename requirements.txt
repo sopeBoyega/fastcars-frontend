@@ -1,3 +1,6 @@
-streamlit
-httpx
+# requirements.txt
+flask
+requests
 python-dotenv
+plotly
+Werkzeug

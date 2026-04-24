@@ -1,0 +1,80 @@
+<!-- templates/testimonials/testimonials.html -->
+{% extends "base.html" %}
+{% from "partials/macros.html" import empty_state, metric_card, tag %}
+{% block title %}Testimonials | Fast Cars{% endblock %}
+{% block content %}
+<div class="page-stack">
+    <section class="hero">
+        <article class="hero-main">
+            <p class="eyebrow">Testimonials</p>
+            <h1 class="hero-title">See how the experience feels after the booking is done.</h1>
+            <p class="lede">Customer feedback builds trust, reduces uncertainty, and helps new renters understand what the Fast Cars experience feels like in practice.</p>
+            <div class="summary-row">
+                {{ tag("Public reviews", "soft") }}
+                {{ tag("Moderated submissions") }}
+                {{ tag("Trust-building proof") }}
+            </div>
+        </article>
+        <aside class="hero-card">
+            {{ metric_card(testimonials|length, "Visible reviews", "Approved stories available now", "highlight") }}
+            {{ metric_card("5-star", "Review style", "Simple and easy to scan", "soft") }}
+            {{ metric_card("Admin review", "Submission flow", "Feedback is moderated before publication", "warm") }}
+        </aside>
+    </section>
+
+    <section class="story-layout">
+        <div class="testimonial-stream">
+            {% if testimonials %}
+                {% for testimonial in testimonials %}
+                <article class="testimonial-card">
+                    <div class="testimonial-meta">
+                        <div>
+                            <p class="eyebrow">{{ testimonial.user_name }}</p>
+                            <h2>{{ testimonial.created_at|pretty_date }}</h2>
+                        </div>
+                        <div class="stars" aria-label="{{ testimonial.rating }} star rating">{{ "★" * testimonial.rating }}</div>
+                    </div>
+                    <p class="body-copy">{{ testimonial.message }}</p>
+                </article>
+                {% endfor %}
+            {% else %}
+                {{ empty_state(
+                    "No testimonials are live yet.",
+                    "New approved reviews will appear here automatically once they have been activated by an admin.",
+                    "Browse cars",
+                    url_for('cars.listing')
+                ) }}
+            {% endif %}
+        </div>
+
+        <aside class="panel">
+            <div class="split-card split-card-accent">
+                <p class="eyebrow">Why this matters</p>
+                <h2>Reviews reduce booking uncertainty.</h2>
+                <p class="body-copy">Seeing what other customers experienced helps new renters move forward with more confidence.</p>
+            </div>
+
+            {% if is_authenticated %}
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Share your experience</p>
+                    <h2 class="panel-title">Submit a testimonial</h2>
+                </div>
+            </div>
+            <form method="post" action="{{ url_for('testimonials.testimonials') }}" class="panel">
+                <label>Your experience
+                    <textarea name="message" rows="6" placeholder="Tell future customers what stood out about your rental experience." required></textarea>
+                    <span class="field-hint">New submissions are reviewed by admin before they go live.</span>
+                </label>
+                <button type="submit" class="btn btn-primary">Submit testimonial</button>
+            </form>
+            {% else %}
+            <div class="panel">
+                <p class="body-copy">Log in to submit a testimonial after your trip.</p>
+                <a class="btn btn-primary" href="{{ url_for('auth.login', next=url_for('testimonials.testimonials')) }}">Log in to contribute</a>
+            </div>
+            {% endif %}
+        </aside>
+    </section>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+<!-- templates/auth/register.html -->
+{% extends "base.html" %}
+{% block title %}Register | Fast Cars{% endblock %}
+{% block content %}
+<section class="auth-shell">
+    <article class="panel auth-showcase">
+        <p class="eyebrow">Create account</p>
+        <h1 class="hero-title">Set up your Fast Cars account once, then book with less friction.</h1>
+        <p class="lede">Registering keeps your booking history, support details, and profile information connected to every reservation request.</p>
+        <div class="auth-list">
+            <div class="auth-list-item">
+                <strong class="label-title">Quicker reservations</strong>
+                <p class="meta-copy">Move from car discovery to reservation request without re-entering your details every time.</p>
+            </div>
+            <div class="auth-list-item">
+                <strong class="label-title">Clear account management</strong>
+                <p class="meta-copy">Update personal details and manage password changes in one dedicated profile area.</p>
+            </div>
+            <div class="auth-list-item">
+                <strong class="label-title">Trustworthy trip history</strong>
+                <p class="meta-copy">Keep all reservation references and statuses connected to one account.</p>
+            </div>
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Register</p>
+                <h2 class="panel-title">Create your account</h2>
+            </div>
+        </div>
+        <form method="post" class="form-grid">
+            <label>Full name
+                <input type="text" name="name" value="{{ request.form.get('name', '') }}" autocomplete="name" required>
+            </label>
+            <label>Email address
+                <input type="email" name="email" value="{{ request.form.get('email', '') }}" autocomplete="email" required>
+            </label>
+            <label>Phone number
+                <input type="text" name="phone" value="{{ request.form.get('phone', '') }}" autocomplete="tel">
+            </label>
+            <label>Password
+                <input type="password" name="password" autocomplete="new-password" required>
+            </label>
+            <label class="full-span">Confirm password
+                <input type="password" name="confirm_password" autocomplete="new-password" required>
+            </label>
+            <p class="field-hint full-span">Step 1 sends a one-time code to your email. You will finish signup after verifying that code.</p>
+            <div class="button-row full-span">
+                <button type="submit" class="btn btn-primary">Create account</button>
+                <a class="btn btn-secondary" href="{{ url_for('auth.login') }}">Already have an account?</a>
+            </div>
+        </form>
+    </article>
+</section>
+{% endblock %}

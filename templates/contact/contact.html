@@ -1,0 +1,76 @@
+<!-- templates/contact/contact.html -->
+{% extends "base.html" %}
+{% from "partials/macros.html" import tag %}
+{% block title %}Contact | Fast Cars{% endblock %}
+{% block content %}
+<div class="page-stack">
+    <section class="hero">
+        <article class="hero-main">
+            <p class="eyebrow">Enquiries</p>
+            <h1 class="hero-title">Ask a question before you book.</h1>
+            <p class="lede">Use this form for availability checks, business rentals, longer stays, pickup requirements, or anything else that would help you decide with more confidence.</p>
+            <div class="summary-row">
+                {{ tag("Pre-booking support", "soft") }}
+                {{ tag("Trip-specific guidance") }}
+                {{ tag("Fast follow-up") }}
+            </div>
+        </article>
+        <aside class="hero-card">
+            <div class="split-card split-card-accent">
+                <p class="eyebrow">What to include</p>
+                <h2>Share the details that help us answer well.</h2>
+                <ul class="check-list">
+                    <li>Approximate trip dates or timing.</li>
+                    <li>Your preferred vehicle style or capacity.</li>
+                    <li>Any pickup, business, or support requirements.</li>
+                </ul>
+            </div>
+        </aside>
+    </section>
+
+    <section class="support-layout">
+        <article class="panel">
+            <div class="panel-header">
+                <div>
+                    <p class="eyebrow">Contact form</p>
+                    <h2 class="panel-title">Send your enquiry</h2>
+                </div>
+            </div>
+            <form method="post" action="{{ url_for('contact.contact') }}" class="form-grid">
+                <label>Name
+                    <input type="text" name="name" value="{{ request.form.get('name', user.name if user else '') }}" autocomplete="name" required>
+                </label>
+                <label>Email
+                    <input type="email" name="email" value="{{ request.form.get('email', user.email if user else '') }}" autocomplete="email" required>
+                </label>
+                <label>Phone
+                    <input type="text" name="phone" value="{{ request.form.get('phone', user.phone if user else '') }}" autocomplete="tel" required>
+                </label>
+                <label class="full-span">Message
+                    <textarea name="message" rows="7" required>{{ request.form.get('message', '') }}</textarea>
+                    <span class="field-hint">Include availability questions, pickup notes, or trip context so the response can be more useful.</span>
+                </label>
+                <div class="button-row full-span">
+                    <button type="submit" class="btn btn-primary">Send enquiry</button>
+                </div>
+            </form>
+        </article>
+
+        <aside class="panel">
+            <div class="support-card split-card split-card-accent">
+                <p class="eyebrow">Support standards</p>
+                <h2>Faster, clearer help.</h2>
+                <p class="body-copy">Questions are easier to resolve when we already know the basics about your trip, preferred vehicle, and timing.</p>
+            </div>
+            <div class="support-card split-card">
+                <h2>Good reasons to message first</h2>
+                <ul class="check-list">
+                    <li>You want help choosing between categories or trip styles.</li>
+                    <li>You need clarification on availability before booking.</li>
+                    <li>You have pickup logistics or business rental questions.</li>
+                </ul>
+            </div>
+        </aside>
+    </section>
+</div>
+{% endblock %}
