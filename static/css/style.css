@@ -687,6 +687,65 @@ textarea {
     gap: var(--space-4);
 }
 
+.newsletter-band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 0.78fr);
+    gap: clamp(1.2rem, 2.5vw, 2.4rem);
+    align-items: center;
+    padding: clamp(1.35rem, 2.3vw, 2.2rem);
+    border: 1px solid rgba(18, 54, 74, 0.16);
+    border-radius: var(--radius-lg);
+    background:
+        linear-gradient(135deg, rgba(18, 54, 74, 0.96), rgba(33, 71, 86, 0.92) 55%, rgba(181, 83, 47, 0.88));
+    color: #fff;
+    box-shadow: var(--shadow-md);
+}
+
+.newsletter-band .eyebrow,
+.newsletter-band .meta-copy {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.newsletter-band .panel-title {
+    color: #fff;
+    max-width: 16ch;
+}
+
+.newsletter-copy {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.newsletter-copy .meta-copy {
+    max-width: 56ch;
+    margin: 0;
+}
+
+.newsletter-form {
+    display: grid;
+    gap: var(--space-3);
+    padding: clamp(1rem, 1.7vw, 1.3rem);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: var(--radius-md);
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.newsletter-form label {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.newsletter-input-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: center;
+}
+
+.newsletter-input-row input {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.92);
+}
+
 .car-card {
     overflow: hidden;
     border-radius: var(--radius-lg);
@@ -1067,6 +1126,7 @@ tbody tr:hover {
     .auth-shell,
     .content-grid,
     .section-grid,
+    .newsletter-band,
     .profile-layout,
     .support-layout,
     .story-layout {
@@ -1132,6 +1192,7 @@ tbody tr:hover {
     .hero,
     .kpi-strip,
     .form-grid,
+    .newsletter-input-row,
     .thumbnail-row {
         grid-template-columns: 1fr;
     }

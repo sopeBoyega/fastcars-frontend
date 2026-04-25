@@ -5,7 +5,7 @@ from datetime import date, timedelta
 
 from flask import Blueprint, flash, redirect, render_template, request, session, url_for
 
-from utils.api import ApiError, estimate_booking_total, fetch_car, fetch_cars, is_authenticated
+from utils.api import ApiError, estimate_booking_total, fetch_car, fetch_cars, is_authenticated, subscribe_to_newsletter
 
 
 cars_bp = Blueprint("cars", __name__)
@@ -45,6 +45,24 @@ def listing():
         categories=categories,
         filters=filters,
     )
+
+
+@cars_bp.post("/newsletter/subscribe")
+def newsletter_subscribe():
+    email = request.form.get("email", "").strip()
+    if not email:
+        flash("Please enter your email address.", "error")
+        return redirect(url_for("cars.listing", _anchor="newsletter"))
+
+    try:
+        response = subscribe_to_newsletter(email)
+    except ApiError as exc:
+        flash(str(exc), "error")
+    else:
+        message = response.get("message") if isinstance(response, dict) else None
+        flash(message or "You are subscribed to the Fast Cars newsletter.", "success")
+
+    return redirect(url_for("cars.listing", _anchor="newsletter"))
 
 
 @cars_bp.get("/cars/<car_id>")

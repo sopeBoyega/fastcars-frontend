@@ -95,5 +95,29 @@
             {% endif %}
         </div>
     </section>
+
+    <section class="newsletter-band" id="newsletter">
+        <div class="newsletter-copy">
+            <p class="eyebrow">Newsletter</p>
+            <h2 class="panel-title">Fresh arrivals, rate notes, and better trip timing.</h2>
+            <p class="meta-copy">A short dispatch for new fleet options, seasonal rental windows, and practical planning notes before the next drive.</p>
+        </div>
+
+        <form method="post" action="{{ url_for('cars.newsletter_subscribe') }}" class="newsletter-form">
+            <label for="newsletter-email">Email address</label>
+            <div class="newsletter-input-row">
+                <input
+                    id="newsletter-email"
+                    type="email"
+                    name="email"
+                    value="{{ current_user.email if current_user else '' }}"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </div>
+        </form>
+    </section>
 </div>
 {% endblock %}

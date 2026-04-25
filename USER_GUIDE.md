@@ -55,6 +55,12 @@ You do need an account to:
 - Change your password from the profile page
 - Submit a testimonial
 
+## Newsletter Signup
+
+The cars page includes a newsletter section for guests and logged-in customers.
+
+Submit an email address to receive Fast Cars updates. If you are logged in, the form starts with your account email.
+
 ## Creating an Account
 
 Open the `Create account` page and complete:

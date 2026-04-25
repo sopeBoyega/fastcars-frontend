@@ -295,14 +295,13 @@ This allows routes to handle special cases such as the login 403 unverified-emai
 | `fetch_testimonials()` | Load visible testimonials |
 | `submit_testimonial()` | Submit testimonial for moderation |
 | `submit_enquiry()` | Send contact enquiry |
-| `subscribe_to_newsletter()` | Prefer new newsletter endpoint, fallback to old one |
+| `subscribe_to_newsletter()` | Send the homepage newsletter signup |
 
 ### Endpoint fallback behavior
 
 `_request_first_success()` supports compatibility across backend versions:
 
 - `fetch_me()` tries `/api/users/me` then `/api/auth/me`
-- `subscribe_to_newsletter()` tries `/api/newsletter/subscribe` then `/api/subscribe`
 
 ### Current timeout behavior
 
@@ -334,7 +333,7 @@ The frontend currently relies on these backend routes:
 | Testimonials list | `GET /api/testimonials/` |
 | Testimonial submit | `POST /api/testimonials/` |
 | Contact enquiry | `POST /api/enquiries` |
-| Newsletter helper | `POST /api/newsletter/subscribe` or `POST /api/subscribe` |
+| Newsletter signup | `POST /api/newsletter/subscribe` |
 
 ## Data Normalization
 
@@ -519,7 +518,7 @@ Recommended pattern:
 
 - The frontend depends heavily on backend availability; there is no offline fallback.
 - There is no automated test suite in this repository today.
-- The newsletter helper exists in the API layer, but no active newsletter form was found in the Flask UI.
+- The homepage newsletter form posts through Flask, then calls `POST /api/newsletter/subscribe`.
 - `plotly` is declared in `requirements.txt`, but no current server-rendered page in this frontend visibly depends on it.
 - Session state is convenient but means browser session loss clears pending OTP and some in-progress UI context.
 - `persist_login()` performs an extra backend call to fetch the current user after receiving a token.

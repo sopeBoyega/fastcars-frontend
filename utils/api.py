@@ -342,8 +342,4 @@ def submit_enquiry(name: str, email: str, phone: str, message: str) -> dict[str,
 
 
 def subscribe_to_newsletter(email: str) -> dict[str, Any]:
-    return _request_first_success(
-        "POST",
-        ["/api/newsletter/subscribe", "/api/subscribe"],
-        json={"email": normalize_email(email)},
-    )
+    return _request("POST", "/api/newsletter/subscribe", json={"email": normalize_email(email)})
